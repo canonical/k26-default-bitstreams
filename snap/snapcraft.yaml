@@ -67,10 +67,15 @@ parts:
     plugin: dump
     source: https://github.com/Xilinx/kria-base-firmware
     source-type: git
+    source-branch: master
+    source-depth: 1
     build-packages:
       - xilinx-bootgen
+      - device-tree-compiler
     override-build: |
-      cd k26_starter_kits && bootgen -image k26_starter_kits.bif -arch zynqmp -o k26_starter_kits.bit.bin -w && cd ../
-      mkdir -p $SNAPCRAFT_PART_INSTALL/data/k26-starter-kits
-      cp k26_starter_kits/k26_starter_kits.bit.bin $SNAPCRAFT_PART_INSTALL/data/k26-starter-kits/
-      cp LICENSE-BINARIES $SNAPCRAFT_PART_INSTALL/data/k26-starter-kits/
+      make -C k26_starter_kits
+      install -Dm0644 -t "$CRAFT_PART_INSTALL/data/k26-starter-kits" \
+        k26_starter_kits/k26_starter_kits.bit.bin \
+        k26_starter_kits/k26_starter_kits.dtbo \
+        k26_starter_kits/shell.json \
+        LICENSE-BINARIES
